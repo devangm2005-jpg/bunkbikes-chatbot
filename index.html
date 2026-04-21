@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  
+  <!-- VERY IMPORTANT for mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BunBikes Chatbot 🚴</title>
+
+  <!-- Dialogflow Messenger -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #f4f6f9;
+    }
+
+    /* Header */
+    .header {
+      background: #28a745;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* Chat container */
+    .chat-container {
+      flex: 1;
+      position: relative;
+    }
+
+    /* Make chatbot full screen */
+    df-messenger {
+      --df-messenger-button-titlebar-color: #28a745;
+      --df-messenger-chat-background-color: #ffffff;
+      --df-messenger-font-color: black;
+      --df-messenger-user-message: #007bff;
+      --df-messenger-bot-message: #e9ecef;
+
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Hide floating button (force open) */
+    df-messenger-chat {
+      height: 100% !important;
+      width: 100% !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    🚴 BunBikes Assistant
+  </div>
+
+  <!-- Chatbot -->
+  <div class="chat-container">
+    <df-messenger
+      intent="WELCOME"
+      chat-title="BunBikes"
+      agent-id="6d8fefbc-ecdd-44c0-ae9a-6dbe31b33273"
+      language-code="en"
+      location="us-central1">
+    </df-messenger>
+  </div>
+
+</body>
+</html>
